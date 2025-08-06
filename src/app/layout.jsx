@@ -1,4 +1,6 @@
+// src/app/layout.tsx
 import { Inter } from "next/font/google";
+import { Suspense } from 'react'; // ⭐ ADDED: Import Suspense ⭐
 import "../styles/globals.css";
 import '../styles/profile.css';
 import { AuthProvider } from "../context/AuthContext";
@@ -17,9 +19,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={inter.className}>
-        <AuthProvider>
-          {children}
-        </AuthProvider>
+        {/* ⭐ WRAPPED WITH SUSPENSE: This handles the useSearchParams hook ⭐ */}
+        <Suspense fallback={<div>Loading...</div>}>
+          <AuthProvider>
+            {children}
+          </AuthProvider>
+        </Suspense>
       </body>
     </html>
   );
